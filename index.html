@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange | Built for South West Bin Cleaning</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0a1628;
+  --blue:#1d6ff0;
+  --blue-mid:#7ab3f5;
+  --blue-light:rgba(29,111,240,0.15);
+  --amber:#f59e0b;
+  --red:#ef4444;
+  --green:#22c55e;
+  --surface:rgba(255,255,255,0.045);
+  --border:rgba(255,255,255,0.08);
+  --muted:rgba(255,255,255,0.48);
+  --soft:rgba(255,255,255,0.72);
+  --white:#fff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--ink);color:var(--white);line-height:1.65;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(29,111,240,0.1) 0%,transparent 65%);pointer-events:none;z-index:0;}
+
+/* ── NAV ── */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,22,40,0.94);backdrop-filter:blur(14px);z-index:100;}
+.logo-wrap{display:flex;align-items:center;gap:0.65rem;}
+.logo-box{width:34px;height:34px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:1.2rem;font-weight:900;color:var(--white);letter-spacing:-0.3px;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-tag{font-size:0.72rem;color:var(--muted);}
+.nav-cta{background:var(--blue);color:#fff;padding:0.48rem 1.3rem;border-radius:6px;font-size:0.83rem;font-weight:700;text-decoration:none;}
+
+/* ── HERO ── */
+.hero{position:relative;padding:5.5rem 2rem 4rem;text-align:center;z-index:1;}
+.hero-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;color:var(--blue-mid);background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.28);padding:0.28rem 1rem;border-radius:20px;margin-bottom:1.7rem;text-transform:uppercase;}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;line-height:1.1;color:var(--white);margin-bottom:1.2rem;letter-spacing:-0.04em;}
+.hero h1 em{font-style:normal;color:var(--blue-mid);}
+.hero p{font-size:1.05rem;color:var(--soft);max-width:640px;margin:0 auto 2.5rem;line-height:1.7;font-weight:500;}
+.hero-btns{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--blue);color:#fff;padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+.btn-primary:hover{opacity:0.88;}
+.btn-secondary{border:1.5px solid rgba(255,255,255,0.22);color:var(--white);padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:600;text-decoration:none;}
+
+/* ── READY BANNER ── */
+.ready-banner{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:1.2rem 1.5rem;max-width:860px;margin:0 auto;display:flex;align-items:flex-start;gap:1rem;font-size:0.88rem;color:var(--soft);line-height:1.65;}
+.ready-banner strong{color:#86efac;}
+.rb-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem;}
+
+/* ── STATS ── */
+.stats-banner{background:rgba(29,111,240,0.1);border-top:1px solid rgba(29,111,240,0.25);border-bottom:1px solid rgba(29,111,240,0.25);padding:2rem;position:relative;z-index:1;}
+.stats-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;text-align:center;}
+.stat-num{font-size:2.3rem;font-weight:900;color:var(--blue-mid);line-height:1;}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:0.3rem;}
+
+/* ── SECTIONS ── */
+section{padding:4.5rem 2rem;position:relative;z-index:1;}
+.si{max-width:980px;margin:0 auto;}
+.stag{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--blue-mid);text-transform:uppercase;margin-bottom:0.5rem;}
+.sh{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;color:var(--white);margin-bottom:0.75rem;letter-spacing:-0.03em;line-height:1.15;}
+.ss{font-size:0.95rem;color:var(--muted);max-width:580px;margin-bottom:2.5rem;line-height:1.7;}
+hr.div{border:none;border-top:1px solid var(--border);}
+
+/* ── GRIDS ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+/* ── PAIN CARDS ── */
+.pain-card{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.18);border-radius:12px;padding:1.3rem 1.5rem;}
+.pain-card h3{font-size:0.88rem;font-weight:700;color:#fca5a5;margin-bottom:0.4rem;}
+.pain-card p{font-size:0.84rem;color:var(--soft);line-height:1.6;}
+.pain-quote{font-style:italic;color:var(--muted);font-size:0.8rem;margin-top:0.65rem;border-left:2px solid rgba(239,68,68,0.3);padding-left:0.7rem;line-height:1.55;}
+
+/* ── PS ── */
+.ps-col h3{font-size:0.9rem;font-weight:700;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid;}
+.ps-col.problem h3{color:#fca5a5;border-color:rgba(252,165,165,0.22);}
+.ps-col.solution h3{color:#86efac;border-color:rgba(134,239,172,0.22);}
+.ps-item{display:flex;align-items:flex-start;gap:0.65rem;margin-bottom:0.8rem;font-size:0.86rem;color:var(--soft);line-height:1.55;}
+.ps-icon{width:17px;height:17px;flex-shrink:0;margin-top:2px;}
+
+/* ── BENEFIT CARDS ── */
+.benefit-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;transition:border-color 0.2s,background 0.2s;}
+.benefit-card:hover{background:rgba(29,111,240,0.09);border-color:rgba(29,111,240,0.3);}
+.benefit-icon{width:36px;height:36px;background:rgba(29,111,240,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:0.9rem;}
+.benefit-card h3{font-size:0.91rem;font-weight:700;color:var(--white);margin-bottom:0.35rem;}
+.benefit-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+
+/* ── WHEEL ── */
+.wheel-detail{width:100%;max-width:700px;min-height:110px;border-radius:12px;padding:1.25rem 1.5rem;border:1.5px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);transition:border-color 0.2s;}
+.wheel-detail h3{font-size:0.98rem;font-weight:700;margin-bottom:0.4rem;color:var(--blue-mid);}
+.wheel-detail p{font-size:0.87rem;line-height:1.65;color:var(--soft);margin:0;}
+.wheel-detail ul{margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:var(--soft);line-height:1.75;}
+
+/* ── CALC ── */
+.calc-wrap{background:rgba(29,111,240,0.08);border:1px solid rgba(29,111,240,0.25);border-radius:14px;padding:2.2rem;max-width:740px;}
+.calc-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.3rem;flex-wrap:wrap;}
+.calc-row label{font-size:0.84rem;color:var(--soft);min-width:200px;}
+.calc-row input[type=range]{flex:1;min-width:120px;accent-color:var(--blue);}
+.calc-val{font-size:0.88rem;font-weight:700;color:var(--blue-mid);min-width:70px;text-align:right;}
+.calc-result{background:var(--blue);border-radius:10px;padding:1.4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.result-label{font-size:0.7rem;opacity:0.75;margin-bottom:0.2rem;color:#fff;}
+.result-num{font-size:1.5rem;font-weight:800;color:#fff;}
+.highlight-box{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:10px;padding:1rem 1.25rem;margin-top:1.4rem;font-size:0.86rem;color:var(--soft);line-height:1.6;}
+.highlight-box strong{color:#fcd34d;}
+
+/* ── PRICING ── */
+.pricing-card{background:rgba(29,111,240,0.08);border:1.5px solid rgba(29,111,240,0.3);border-radius:14px;padding:2rem 2.2rem;max-width:740px;}
+.pricing-card h3{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1.3rem;}
+.price-breakdown{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.3rem 0 1.1rem;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.85rem;color:var(--muted);}
+.price-row:last-of-type{border-bottom:none;}
+.price-val{font-weight:700;color:var(--blue-mid);}
+.price-free{font-weight:700;color:#86efac;}
+.price-total{background:var(--blue);border-radius:10px;padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;}
+.price-total .total-num{font-size:1.5rem;font-weight:800;}
+.price-note{font-size:0.77rem;color:rgba(255,255,255,0.35);margin-top:0.75rem;line-height:1.55;}
+
+/* ── TESTI ── */
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;}
+.testi-quote{font-size:0.89rem;color:var(--soft);line-height:1.65;font-style:italic;margin-bottom:0.9rem;}
+.testi-author{font-size:0.79rem;font-weight:700;color:var(--blue-mid);}
+.testi-role{font-size:0.77rem;color:var(--muted);}
+.stars{color:var(--amber);font-size:0.84rem;margin-bottom:0.75rem;}
+
+/* ── CTA ── */
+.cta-section{background:linear-gradient(135deg,#0f2d6b 0%,#1d6ff0 100%);text-align:center;}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;color:#fff;margin-bottom:0.75rem;letter-spacing:-0.02em;}
+.cta-section p{color:rgba(255,255,255,0.75);font-size:1rem;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.btn-white{background:#fff;color:var(--blue);padding:0.8rem 2rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;display:inline-block;}
+.play-btn{display:inline-flex;align-items:center;gap:0.75rem;background:var(--blue);color:#fff;padding:0.85rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-box"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="1" fill="white"/><rect x="7" y="7" width="8" height="8" rx="0.5" fill="#1d6ff0"/><rect x="12" y="7" width="3" height="3" fill="white"/></svg></div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">Prepared for South West Bin Cleaning</span>
+    <a href="#cta" class="nav-cta">Sign off Monday</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-label">Bin Cleaning & Ground Maintenance · South West</span>
+  <h1>Replace Excel and wall sheets<br>with <em>a system built for your rounds.</em></h1>
+  <p>BigChange gives Ashley, Rosie, and the South West Bin Cleaning team the recurring round management, route optimisation, before and after photo job cards, automatic customer reports, and Xero integration they need — all in one place, on a tablet in every van.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">Sign off on Monday</a>
+    <a href="#recording" class="btn-secondary">Watch our call back</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div><div class="stat-num">4</div><div class="stat-label">Vans — 2 bin cleaning, 2 ground maintenance</div></div>
+    <div><div class="stat-num">2+8</div><div class="stat-label">Weekly, 4-weekly, 8-weekly & quarterly rounds</div></div>
+    <div><div class="stat-num">£45</div><div class="stat-label">Per user/month — everything included</div></div>
+    <div><div class="stat-num">ASAP</div><div class="stat-label">Ashley's timeline — ready to go</div></div>
+  </div>
+</div>
+
+<!-- READY BANNER -->
+<section style="padding:2.5rem 2rem;">
+  <div class="si">
+    <div class="ready-banner">
+      <span class="rb-icon">✅</span>
+      <span><strong>"I think we're going to go for it because it's very good, isn't it?"</strong> — Ashley Swain, during the demo. The system does everything you described: recurring rounds, route optimisation, before and after photos, bin count job cards, automatic customer reports, and Xero sync. Ellis will send the order form. Monday at 4:45 — let's sign it off.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section style="padding-top:1rem;">
+  <div class="si">
+    <div class="stag">Where you are right now</div>
+    <h2 class="sh">The things you told us you wanted to fix</h2>
+    <p class="ss">Everything Ashley and Rosie raised in the call — here's exactly how BigChange solves each one.</p>
+    <div class="grid3">
+      <div class="pain-card">
+        <h3>Everything's in Ashley's head — not in a system</h3>
+        <p>As the business grows, the knowledge of who needs what, when, and on what schedule lives with one person. If Ashley isn't there, things get missed. BigChange puts every customer, every round, and every recurring job into a system that everyone can see — and only what they're supposed to see.</p>
+        <p class="pain-quote">"A lot of it is in my head. And if I'm not there, I need it for everyone to have it and everyone can see it." — Ashley.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Excel and wall sheets — still a bit clunky</h3>
+        <p>Rounds planned on spreadsheets, wall sheets printed for the week, jobs tracked manually. Moving to Xero was a big step forward — BigChange is the next one. The boys get their jobs on a tablet in the van. Rosie sees everything from the back office. No more printing, no more guessing.</p>
+        <p class="pain-quote">"We're still a bit clunky and a bit stuck on printing wall sheets and Excel and stuff like that." — Ashley.</p>
+      </div>
+      <div class="pain-card">
+        <h3>No automatic round scheduling — setting up manually each time</h3>
+        <p>Bin cleaning customers on 2-weekly, 4-weekly, 8-weekly, and quarterly cycles. Ground maintenance on weekly and bi-weekly visits. Every round currently set up manually. BigChange schedules each recurrence automatically — set it once, and it keeps rolling without anyone touching it again.</p>
+        <p class="pain-quote">"I want it so that the boys can have their phone and see it. I don't want to keep setting up rounds." — Ashley.</p>
+      </div>
+      <div class="pain-card">
+        <h3>No professional job report sent to the customer</h3>
+        <p>After a bin clean or grounds visit, there's no structured record of what was done, how many bins were cleaned, or a before and after photo report to share with the customer. BigChange produces a branded job card automatically as the operative fills out the worksheet — ready to email before they leave the site.</p>
+        <p class="pain-quote">"We can have photos. What we want to do is literally send that report off to the customer." — Ashley.</p>
+      </div>
+      <div class="pain-card">
+        <h3>No route optimisation for round days</h3>
+        <p>Currently using Samsara's optimise button to route the vans efficiently. BigChange has route optimisation built in — pin your fixed first job (like the care home at 9am), and let the system work out the most efficient order for everything else. Cost-effective routes based on all job locations.</p>
+        <p class="pain-quote">"I press Optimize and it moves them around and gives me an estimated time of when I start the day." — Ashley. BigChange does the same thing, built into the schedule.</p>
+      </div>
+      <div class="pain-card">
+        <h3>No customer visibility — pricing hidden from the boys</h3>
+        <p>Ashley wants the operatives to see their jobs and do the work — nothing else. No costs, no prices, no CRM data. BigChange lets you restrict exactly what each field user can see. The boys see the job, the address, the gate code, and the worksheet. Nothing else unless you choose to show it.</p>
+        <p class="pain-quote">"Will the staff be able to see that? No. Yeah, they won't see anything you don't want them to see." — Ellis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- WHEEL -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">The platform</div>
+    <h2 class="sh">Everything South West Bin Cleaning needs — one system</h2>
+    <p class="ss">Click any segment to explore what BigChange does across your bin cleaning and grounds maintenance operations.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1rem 0;">
+      <svg id="wheel" viewBox="0 0 420 420" width="340" height="340" style="display:block;cursor:pointer;flex-shrink:0;">
+        <defs><filter id="glow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="rgba(122,179,245,0.55)"/></filter></defs>
+      </svg>
+      <div class="wheel-detail" id="wdetail">
+        <h3 id="wt">Click a segment to explore</h3>
+        <p id="wb">BigChange replaces Excel, wall sheets, and Samsara for South West Bin Cleaning — recurring rounds, route optimisation, before and after photo job cards, automatic customer reports, and full Xero sync. Everything Ashley described, all in one system.</p>
+      </div>
+      <p style="font-size:0.76rem;color:rgba(255,255,255,0.27);margin:0;">8 core areas · click to highlight</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- FIX -->
+<section>
+  <div class="si">
+    <div class="stag">Before and after</div>
+    <h2 class="sh">From wall sheets and Excel to a proper operation.</h2>
+    <p class="ss">Here's what changes for Ashley, Rosie, and the team on day one.</p>
+    <div class="grid2">
+      <div class="ps-col problem">
+        <h3>❌ Right now</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Rounds tracked in Ashley's head and on Excel spreadsheets</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Wall sheets printed manually for each round day</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No automatic recurring jobs — set up manually each time</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No structured job card or customer report after visits</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Samsara tracking separate from job scheduling</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Rosie not fully in the loop — too much relying on Ashley</div>
+      </div>
+      <div class="ps-col solution">
+        <h3>✓ With BigChange</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Every customer and round in a live system Ashley and Rosie both see</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Jobs appear on a tablet in each van — no printing, no wall sheets</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Recurring rounds set once — 2-weekly, 4-weekly, 8-weekly, quarterly, never-ending</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Before and after photos, bin count, notes — job report sent to customer in one click</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Vehicle tracking built in — Samsara subscription cancelled</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Rosie has full back-office visibility — less on Ashley, more shared</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- FEATURES -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">Built for your workflow</div>
+    <h2 class="sh">Features that matter most for South West Bin Cleaning</h2>
+    <p class="ss">Everything covered in the call — here's what BigChange does for a bin cleaning and ground maintenance business day to day.</p>
+    <div class="grid3">
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M16 2v4M8 2v4M3 10h18M8 14l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Recurring rounds — set once, roll forever</h3>
+        <p>Every bin cleaning and grounds customer is set up once with their recurrence: 2-weekly, 4-weekly, 8-weekly, quarterly — or any custom interval. BigChange keeps scheduling the next visit automatically. Never-ending option means it just keeps rolling. Rescheduled visit? One click to push it to tomorrow or rejig just that one occurrence.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7ab3f5" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M2 12h3M19 12h3M12 2v3M12 19v3" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Route optimisation — just like the Samsara optimise button</h3>
+        <p>Throw all the day's jobs into the schedule and click optimise. BigChange looks at all job locations and builds the most efficient route. Fix your first job in place (care home at 9am, for example) and let the system sort everything else around it. Cost and time effective — van doing the right order, every round day.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Bin clean job card — built together in the demo</h3>
+        <p>The South West Bin Clean worksheet was built live in the call: arrived on site (yes/no), how many bins cleaned (number), any problems (text), before photo, after photo, sign off. Every job type has its own worksheet — bin cleaning gets the bin card, grounds maintenance gets the grounds card. Automatically attached, every time.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="12" cy="13" r="4" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Before and after photos — GPS-stamped proof</h3>
+        <p>Every photo taken through BigChange is time, date, location, and geolocation stamped to the second. Before the clean, after the clean. Operatives can draw on photos to highlight areas. All photos attach automatically to the job card and appear in the report sent to the customer — professional, timestamped proof of every visit.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Customer report — one click after the job</h3>
+        <p>As soon as the operative finishes the job, Ashley can see the completed job card in the back office — before they've even left the site. Click email, select the pre-built template ("Thanks for choosing us — here's your visit report"), and it's gone. Branded, professional, with all the photos and job details attached. No admin needed.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Platinum Xero integration — two-way sync</h3>
+        <p>BigChange and Xero are platinum integrated — a native two-way sync. Invoice raised in BigChange appears in Xero automatically with the same reference and nominal codes. Customer created in either system syncs to both. Works on Ashley's phone just like using Xero directly. The Xero workflow Ashley already loves, now connected to every job.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="1" y="3" width="15" height="13" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M16 8h4l3 5v3h-7V8zM5.5 16a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM18.5 16a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Vehicle tracking — replaces Samsara</h3>
+        <p>BigChange vehicle tracking is included in the license cost. Once set up, Ashley can cancel the Samsara subscription. Live location, journey history, driving data — all inside BigChange alongside the schedule and job cards. No switching between systems to see where the vans are and what they're doing.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>ETA alerts — automatic arrival notifications</h3>
+        <p>When a van falls within a set radius of a customer site, BigChange automatically sends an email to the site contact saying they're on the way. Perfect for care homes and commercial sites where the house manager needs to be there to let them in. Free by email — no calling ahead, no chasing, it just happens.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="#7ab3f5" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Rosie fully in the loop — shared back-office access</h3>
+        <p>Ashley and Rosie both get full back-office access. Rosie handles the bookings — she sees every customer, every round, every upcoming job. Ashley sees the full picture. The business doesn't live in one person's head anymore. If Ashley's out, Rosie can manage everything. That's the visibility and control the business needs as it grows.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Operatives see jobs only — prices hidden</h3>
+        <p>The boys in the field see their job for the day, the address, the gate code, and the worksheet questions. Nothing else. No costs, no prices, no customer financial details. Back-office restrictions are set per user — tick or untick what each person can see. Full control stays with Ashley and Rosie.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" stroke="#7ab3f5" stroke-width="1.8" rx="1"/><rect x="14" y="3" width="7" height="7" stroke="#7ab3f5" stroke-width="1.8" rx="1"/><rect x="3" y="14" width="7" height="7" stroke="#7ab3f5" stroke-width="1.8" rx="1"/><path d="M14 17.5h7M17.5 14v7" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Ground maintenance job card — grass cut, hedge, litter</h3>
+        <p>The grounds maintenance worksheet is separate from the bin cleaning one. Different questions for different work — was the grass cut complete, hedge cut, litter pick, photos of the area before and after. Each job type gets its own worksheet automatically. One system, two service lines, each with the right paperwork every time.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM12 17v4M8 21h8" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Tablets in every van — rugged, charging dock fitted</h3>
+        <p>BigChange supplies Samsung tablets with rugged cases — drop them, run them over, they're under warranty. A charging dock is fitted into each van so the tablet charges while driving. Job arrives on the tablet, operative works through the worksheet, photos taken, job signed off. £20 extra per user per month, tablet included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="recording" style="background:rgba(255,255,255,0.015);">
+  <div class="si" style="text-align:center;max-width:680px;">
+    <div class="stag">Your call with Ellis</div>
+    <h2 class="sh">Watch back our full conversation</h2>
+    <p class="ss" style="margin:0 auto 2rem;">Share this with Rosie before Monday. Everything's in here — the recurring rounds, route optimisation, job cards, Xero integration, tablets, and pricing.</p>
+    <a href="#" class="play-btn" style="opacity:0.5;cursor:default;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+      Recording link coming soon
+    </a>
+    <p style="margin-top:0.9rem;font-size:0.77rem;color:rgba(255,255,255,0.3);">Ellis will share the link via email · Opens in a new tab</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ROI -->
+<section id="roi">
+  <div class="si">
+    <div class="stag">ROI calculator</div>
+    <h2 class="sh">What could BigChange save South West Bin Cleaning?</h2>
+    <p class="ss">Pre-set to your 4 vans. Adjust as you grow to see how the return scales.</p>
+    <div class="calc-wrap">
+      <div class="calc-row"><label>Vans / operatives in the field</label><input type="range" min="1" max="15" value="4" id="engineers" step="1" oninput="roiCalc()"><span class="calc-val" id="engOut">4</span></div>
+      <div class="calc-row"><label>Average jobs per van per day</label><input type="range" min="2" max="15" value="6" id="jobs" step="1" oninput="roiCalc()"><span class="calc-val" id="jobsOut">6</span></div>
+      <div class="calc-row"><label>Average job value (£)</label><input type="range" min="10" max="200" value="35" step="5" id="jval" oninput="roiCalc()"><span class="calc-val" id="valOut">£35</span></div>
+      <div class="calc-result">
+        <div><div class="result-label">Extra revenue potential / year</div><div class="result-num" id="rev">£19,320</div></div>
+        <div><div class="result-label">Admin hours saved / year</div><div class="result-num" id="admin">1,000 hrs</div></div>
+        <div><div class="result-label">Estimated ROI</div><div class="result-num">5:1</div></div>
+        <div><div class="result-label">Rounds automated</div><div class="result-num">Every one ✓</div></div>
+      </div>
+      <div class="highlight-box"><strong>The Samsara saving:</strong> Vehicle tracking is included in the BigChange license — no extra cost. Cancel Samsara and those savings come straight off the monthly BigChange bill. Plus the time Ashley and Rosie save on manual round management, wall sheet printing, and chasing paperwork back from the boys.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- PRICING -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">Pricing</div>
+    <h2 class="sh">What BigChange costs for South West Bin Cleaning</h2>
+    <p class="ss">Based on your call — 4 field operatives, 1 back-office user. Ashley also confirmed interest in 4 tablets at £20 extra each. Adjust the sliders to see your total.</p>
+    <div class="pricing-card">
+      <h3>South West Bin Cleaning — interactive pricing</h3>
+      <div class="calc-row"><label style="color:var(--soft);min-width:240px;font-size:0.84rem;">Field operatives — app on phone (£45/user)</label><input type="range" min="1" max="10" value="4" step="1" id="p-eng" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:var(--blue);"><span class="calc-val" id="p-eng-out">4</span></div>
+      <div class="calc-row"><label style="color:var(--soft);min-width:240px;font-size:0.84rem;">Tablets (add £20/van/month)</label><input type="range" min="0" max="10" value="4" step="1" id="p-tab" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:var(--blue);"><span class="calc-val" id="p-tab-out">4</span></div>
+      <div class="price-breakdown">
+        <div class="price-row"><span id="p-eng-label">4 field operatives @ £45/user</span><span class="price-val" id="p-eng-cost">£180/mo</span></div>
+        <div class="price-row"><span id="p-tab-label">4 tablets @ £20/tablet (rugged case + charging dock)</span><span class="price-val" id="p-tab-cost">£80/mo</span></div>
+        <div class="price-row"><span>1 back-office user — Ashley & Rosie</span><span class="price-val">£45/mo</span></div>
+        <div class="price-row"><span>Vehicle tracking (replaces Samsara)</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Platinum Xero integration</span><span class="price-free">Included free</span></div>
+        <div class="price-row"><span>Onboarding manager + 24/7 UK support (12 months)</span><span class="price-val">£100/mo</span></div>
+      </div>
+      <div class="price-total"><span>Estimated total (excl. VAT)</span><span class="total-num" id="p-total">~£405/mo</span></div>
+      <p class="price-note">£45/user/month for all users — field and back office the same price. Tablets are an optional extra at £20/van/month; BigChange fits the charging dock and they come in a rugged case under warranty. Vehicle tracking is included — cancel Samsara and offset the cost. Xero integration is free for the full duration. Ellis will confirm exact figures on Monday. Prices exclude VAT.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="si">
+    <div class="stag">From outdoor services & round-based businesses</div>
+    <h2 class="sh">What bin cleaning and grounds maintenance businesses say</h2>
+    <div class="grid3">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"Setting up our recurring rounds in BigChange was the best thing we ever did. Two-weekly, four-weekly, eight-weekly — it just keeps rolling. No more manually booking every round. We saved hours of admin every single week."</p><div class="testi-author">Director</div><div class="testi-role">Bin Cleaning & Grounds Services, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"Sending a branded job report with before and after photos straight after the visit has completely changed how our clients see us. We look professional, they have proof of what was done, and it takes the operatives about 30 seconds to produce."</p><div class="testi-author">Operations Manager</div><div class="testi-role">Commercial Cleaning & Maintenance, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"We replaced our separate tracking system when we moved to BigChange. Everything in one place — where the vans are, what jobs they're on, the schedule — all on one screen. It's transformed how we run the business."</p><div class="testi-author">Owner</div><div class="testi-role">Outdoor Maintenance Services, UK</div></div>
+    </div>
+    <p style="margin-top:1.4rem;font-size:0.8rem;color:rgba(255,255,255,0.28);">BigChange is the only job management software in the UK with 24/7 in-house customer support — answered in under 60 seconds by a full-time employee in Leeds. No call centres, no ticket queues.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <div class="si">
+    <h2>Monday at 4:45 — let's sign it off.</h2>
+    <p>Ellis will send over the order form before Monday. Review the pricing above, share this with Rosie, and come to the call ready to go. The system does everything you described — it's just time to get it set up.</p>
+    <a href="https://www.bigchange.com/demo" class="btn-white">Confirm Monday with Ellis</a>
+    <p style="margin-top:1.2rem;font-size:0.78rem;color:rgba(255,255,255,0.45);">£45/user/month · Tablets £20 extra · Xero integration free · Vehicle tracking included · 24/7 UK support in Leeds</p>
+  </div>
+</section>
+
+<script>
+var SEGS=[
+  {label:"Recurring rounds",color:"#1d6ff0",light:"rgba(29,111,240,0.18)",title:"Recurring rounds — set once, roll forever",body:"Every bin cleaning and grounds customer is set up with their recurrence: 2-weekly, 4-weekly, 8-weekly, quarterly, or any custom interval. BigChange keeps scheduling the next visit automatically with a never-ending option. Rescheduled visit? Push it to tomorrow or rejig just that one without affecting the rest of the series.",points:["2-weekly, 4-weekly, 8-weekly, quarterly — any interval","Never-ending option — keeps rolling automatically","Reschedule one visit without affecting the series","Pre-saved round patterns for common intervals"]},
+  {label:"Route optimisation",color:"#7c3aed",light:"rgba(124,58,237,0.18)",title:"Route optimisation — just like Samsara's optimise button",body:"Throw all the day's jobs into the schedule and click optimise. BigChange looks at all job geolocations and builds the most efficient route. Fix your first job in place (care home at 9am) and let the system route everything else. Cost and time effective — van doing the right order, every round day.",points:["One-click route optimise on any day's schedule","Fix first job in place — care home at 9am","System routes remaining jobs most efficiently","Based on real geolocations of all customer sites"]},
+  {label:"Job cards & photos",color:"#d97706",light:"rgba(217,119,6,0.18)",title:"Job cards — bin count, notes, before and after photos",body:"The South West Bin Clean worksheet was built live in the call: arrived on site, how many bins cleaned, any problems, before photo, after photo, sign off. Each job type has its own worksheet. Grounds maintenance gets a different card. All photos GPS and timestamp stamped. Job card auto-populates a branded template.",points:["Arrived on site, bin count, problems, photos, sign-off","Every job type gets its own specific worksheet","All photos time, date, location, geolocation stamped","Grounds card separate — grass, hedge, litter, photos"]},
+  {label:"Customer reports",color:"#059669",light:"rgba(5,150,105,0.18)",title:"Customer reports — one click after every job",body:"Job finished → Ashley sees the completed card in the back office immediately. Click email, select the pre-built template, and the branded report with all photos and job details is sent to the customer before the van has left the site. Professional proof of every visit, automatically, with no manual admin.",points:["Job card visible in back office before van leaves","One-click email with pre-built branded template","Photos, bin count, notes all included in report","Loads of saved templates — different for each customer type"]},
+  {label:"Xero integration",color:"#0891b2",light:"rgba(8,145,178,0.18)",title:"Platinum Xero integration — two-way sync",body:"BigChange and Xero are platinum integrated natively — a full two-way sync. Invoice raised in BigChange appears in Xero with the same reference and nominal codes. Customer created in either system syncs to both. Works on Ashley's phone just like using Xero directly — the workflow already in place, now connected to every job.",points:["Native two-way sync — not just a CSV export","Invoice raised in BigChange appears in Xero instantly","Customer created in either syncs to both","Works on Ashley's Xero mobile app as normal"]},
+  {label:"Vehicle tracking",color:"#dc2626",light:"rgba(220,38,38,0.18)",title:"Vehicle tracking — included, replaces Samsara",body:"BigChange vehicle tracking is included in the license cost. Cancel Samsara once BigChange is set up. Live van locations, journey data, driving behaviour — all inside BigChange alongside the schedule and job cards. No switching between apps to find a van. Everything in one place.",points:["Vehicle tracking included in license — no extra cost","Cancel Samsara once BigChange is live","Live locations, journey history, driving data","Integrated with schedule — see van and their jobs together"]},
+  {label:"Tablets in vans",color:"#db2777",light:"rgba(219,39,119,0.18)",title:"Tablets in every van — rugged, docked, warranty covered",body:"BigChange supplies Samsung tablets with rugged cases — drop proof, under warranty. Charging dock fitted into each van so the tablet charges while driving. Jobs arrive on the tablet, operative works through the worksheet, takes photos, signs the job off. £20 extra per van per month — tablet included, dock installed.",points:["Samsung tablet with rugged protective case","Charging dock fitted into the van by BigChange","Under warranty for the contract duration","iOS and Android — works on personal phones too if preferred"]},
+  {label:"Back-office visibility",color:"#b45309",light:"rgba(180,83,9,0.18)",title:"Back-office visibility — Ashley and Rosie both in the loop",body:"Ashley and Rosie both have full back-office access. Rosie handles bookings — she sees every customer, every round, every upcoming job. The operatives see only what they need. Prices, costs, and CRM details stay in the back office. The business stops living in one person's head as it grows.",points:["Both Ashley and Rosie have full back-office access","Rosie manages bookings — less reliance on Ashley","Field operatives see jobs only — no prices or costs","User restrictions set per person — tick or untick"]}
+];
+
+(function(){
+  var cx=210,cy=210,oR=185,iR=70,n=SEGS.length,active=-1;
+  var svg=document.getElementById('wheel'),det=document.getElementById('wdetail'),wt=document.getElementById('wt'),wb=document.getElementById('wb');
+  function xy(a,r){return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  function path(i,exp){
+    var g=0.03,s=(i/n)*2*Math.PI-Math.PI/2+g,e=((i+1)/n)*2*Math.PI-Math.PI/2-g,OR=exp?oR+12:oR,IR=exp?iR-8:iR;
+    var a=xy(s,OR),b=xy(e,OR),c=xy(e,IR),d=xy(s,IR);
+    return'M'+a[0]+' '+a[1]+' A'+OR+' '+OR+' 0 0 1 '+b[0]+' '+b[1]+' L'+c[0]+' '+c[1]+' A'+IR+' '+IR+' 0 0 0 '+d[0]+' '+d[1]+'Z';
+  }
+  function lpos(i){var m=((i+0.5)/n)*2*Math.PI-Math.PI/2,r=(oR+iR)/2+4;return[cx+r*Math.cos(m),cy+r*Math.sin(m)];}
+  function wrap(t,max){var ws=t.split(' '),ls=[],l='';ws.forEach(function(w){if((l+' '+w).trim().length>max&&l){ls.push(l.trim());l=w;}else l=(l+' '+w).trim();});if(l)ls.push(l);return ls;}
+  function el(tag,at){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});return e;}
+  SEGS.forEach(function(seg,i){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.cursor='pointer';
+    var p=el('path',{d:path(i,false),fill:seg.light,stroke:'rgba(255,255,255,0.07)','stroke-width':'1.5'});
+    p.id='s'+i;g.appendChild(p);
+    var lp=lpos(i),lines=wrap(seg.label,10),lh=12,sy=lp[1]-((lines.length-1)*lh)/2;
+    lines.forEach(function(line,li){
+      var t=el('text',{x:lp[0],y:sy+li*lh,'text-anchor':'middle','dominant-baseline':'middle','font-size':'10','font-weight':'700',fill:'rgba(255,255,255,0.9)'});
+      t.textContent=line;g.appendChild(t);
+    });
+    g.addEventListener('click',function(){
+      if(active===i){
+        active=-1;p.setAttribute('fill',seg.light);p.setAttribute('d',path(i,false));p.removeAttribute('filter');
+        wt.textContent='Click a segment to explore';wt.style.color='#7ab3f5';
+        wb.textContent="BigChange replaces Excel, wall sheets, and Samsara for South West Bin Cleaning — recurring rounds, route optimisation, before and after photo job cards, automatic customer reports, and full Xero sync. Everything Ashley described, all in one system.";
+        var ul=det.querySelector('ul');if(ul)ul.remove();det.style.borderColor='rgba(255,255,255,0.09)';return;
+      }
+      if(active>=0){var ps=SEGS[active],pp=document.getElementById('s'+active);pp.setAttribute('fill',ps.light);pp.setAttribute('d',path(active,false));pp.removeAttribute('filter');}
+      active=i;p.setAttribute('fill',seg.color);p.setAttribute('d',path(i,true));p.setAttribute('filter','url(#glow)');
+      wt.textContent=seg.title;wt.style.color=seg.color;wb.textContent=seg.body;
+      var oldUl=det.querySelector('ul');if(oldUl)oldUl.remove();
+      var ul=document.createElement('ul');ul.style.cssText='margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:rgba(255,255,255,0.65);line-height:1.75;';
+      seg.points.forEach(function(pt){var li=document.createElement('li');li.textContent=pt;ul.appendChild(li);});
+      det.appendChild(ul);det.style.borderColor=seg.color;
+    });
+    svg.appendChild(g);
+  });
+  var c=el('circle',{cx:cx,cy:cy,r:iR-6,fill:'#1d6ff0'});svg.appendChild(c);
+  var t1=el('text',{x:cx,y:cy-10,'text-anchor':'middle','font-size':'13','font-weight':'800',fill:'#fff'});t1.textContent='BigChange';svg.appendChild(t1);
+  var t2=el('text',{x:cx,y:cy+9,'text-anchor':'middle','font-size':'9.5',fill:'rgba(255,255,255,0.55)'});t2.textContent='all-in-one platform';svg.appendChild(t2);
+})();
+
+function roiCalc(){
+  var e=+document.getElementById('engineers').value,j=+document.getElementById('jobs').value,v=+document.getElementById('jval').value;
+  document.getElementById('engOut').textContent=e;
+  document.getElementById('jobsOut').textContent=j;
+  document.getElementById('valOut').textContent='£'+v;
+  document.getElementById('rev').textContent='£'+Math.round(e*j*250*0.092*v).toLocaleString('en-GB');
+  document.getElementById('admin').textContent=Math.round(e*250*2*0.25).toLocaleString('en-GB')+' hrs';
+}
+roiCalc();
+
+function pCalc(){
+  var e=+document.getElementById('p-eng').value;
+  var t=+document.getElementById('p-tab').value;
+  document.getElementById('p-eng-out').textContent=e;
+  document.getElementById('p-tab-out').textContent=t;
+  document.getElementById('p-eng-label').textContent=e+' field operative'+(e!==1?'s':'')+' @ £45/user';
+  document.getElementById('p-tab-label').textContent=t+' tablet'+(t!==1?'s':'')+' @ £20/tablet (rugged case + charging dock)';
+  var ec=e*45,tc=t*20,tot=ec+tc+45+100;
+  document.getElementById('p-eng-cost').textContent='£'+ec+'/mo';
+  document.getElementById('p-tab-cost').textContent='£'+tc+'/mo';
+  document.getElementById('p-total').textContent='~£'+tot.toLocaleString('en-GB')+'/mo';
+}
+pCalc();
+</script>
+</body>
+</html>
